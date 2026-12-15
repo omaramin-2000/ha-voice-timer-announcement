@@ -40,7 +40,7 @@ A Home Assistant automation blueprint that announces finished timers by name or 
 
 ## Installation
 
-[![Open your Home Assistant instance and show the blueprint import dialog](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FYOUR_GITHUB_USERNAME%2Fhome-assistant-voice-timer-announcement%2Fblob%2Fmain%2Fblueprints%2Fautomation%2FYOUR_GITHUB_USERNAME%2Fvoice_timer_announcement.yaml)
+[![Open your Home Assistant instance and show the blueprint import dialog](https://my.home-assistant.io/badges/blueprint_import.svg)](h[ttps://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FYOUR_GITHUB_USERNAME%2Fhome-assistant-voice-timer-announcement%2Fblob%2Fmain%2Fblueprints%2Fautomation%2FYOUR_GITHUB_USERNAME%2Fvoice_timer_announcement.yaml](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https:%2F%2Fgithub.com%2Fomaramin-2000%2Fha-voice-timer-announcement%2Fblob%2Fmain%2Fvoice_timer_announcement.yaml))
 
 ### Manual installation
 
