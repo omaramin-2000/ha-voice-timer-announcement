@@ -1,6 +1,6 @@
 # Home Assistant Voice Timer Announcement
 
-A Home Assistant automation blueprint that announces finished timers by name or duration through a Linux Voice Assistant (LVA) satellite.
+A Home Assistant automation blueprint that announces finished timers by name or duration through an Assist Satellite.
 
 > [!IMPORTANT]
 > **Compatibility: [Linux Voice Assistant](https://github.com/OHF-Voice/linux-voice-assistant) satellites only.**
