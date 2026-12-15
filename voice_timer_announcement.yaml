@@ -1,0 +1,105 @@
+blueprint:
+  name: Voice timer announcement
+  description: >-
+    Announces finished timer names or durations through an Assist satellite
+    while its timer ringing switch is on. Repeats announcements at a
+    configurable interval.
+  domain: automation
+  author: Omar Amin
+
+  input:
+    timer_list:
+      name: Timer list
+      description: The timer_list entity to monitor.
+      selector:
+        entity:
+          filter:
+            domain: timer_list
+
+    ringing_switch:
+      name: Timer ringing switch
+      description: Switch that indicates whether a timer is ringing.
+      selector:
+        entity:
+          filter:
+            domain: switch
+
+    repeat_delay:
+      name: Announcement repeat interval
+      description: Time to wait between announcements after the first one.
+      default:
+        seconds: 30
+      selector:
+        duration:
+          enable_day: true
+          enable_second: true
+
+    satellite:
+      name: Assist satellite
+      description: Satellite that will announce the finished timer.
+      selector:
+        entity:
+          filter:
+            domain: assist_satellite
+
+    announcement_message:
+      name: Announcement message
+      description: >-
+        Jinja template for the spoken announcement.
+        Available variables include trigger.timer.name,
+        trigger.timer.created_duration, timer_name and timer_duration.
+      default: >-
+        {% set name = trigger.timer.name | default('', true) %}
+        {% set total = trigger.timer.created_duration | int(0) %}
+        {% if name | trim %}
+          {{ name }} timer finished
+        {% else %}
+          {% set ns = namespace(parts=[]) %}
+          {% set hours = total // 3600 %}
+          {% set minutes = (total % 3600) // 60 %}
+          {% set seconds = total % 60 %}
+          {% if hours > 0 %}
+            {% set ns.parts = ns.parts + [hours ~ '-hour' ~ ('s' if hours != 1 else '')] %}
+          {% endif %}
+          {% if minutes > 0 %}
+            {% set ns.parts = ns.parts + [minutes ~ '-minute' ~ ('s' if minutes != 1 else '')] %}
+          {% endif %}
+          {% if seconds > 0 %}
+            {% set ns.parts = ns.parts + [seconds ~ '-second' ~ ('s' if seconds != 1 else '')] %}
+          {% endif %}
+          {{ (ns.parts | join(' ')) if ns.parts else '0-second' }} timer finished
+        {% endif %}
+      selector:
+        template:
+
+triggers:
+  - trigger: timer_list.timer_finished
+    target:
+      entity_id: !input timer_list
+
+conditions: []
+
+actions:
+  - delay:
+      seconds: 5
+
+  - repeat:
+      while:
+        - condition: switch.is_on
+          target:
+            entity_id: !input ringing_switch
+          options:
+            behavior: any
+            for: "00:00:00"
+
+      sequence:
+        - action: assist_satellite.announce
+          target:
+            entity_id: !input satellite
+          data:
+            message: !input announcement_message
+            preannounce: false
+
+        - delay: !input repeat_delay
+
+mode: single
